@@ -1,0 +1,20 @@
+# Plugin do Noctalia: "tema compartilhado com os apps".
+#
+# Adiciona um botão no Control Center (Super+S) que liga/desliga a aplicação
+# da paleta do Noctalia nos apps do sistema (Qt, KDE/KColorScheme e GTK).
+#
+# Instalado em ~/.local/share/noctalia/plugins/shared-theme pelo ./apply.sh.
+
+id = "ian/shared-theme"
+name = "Tema compartilhado"
+version = "1.0.0"
+plugin_api = 26
+author = "ian"
+license = "MIT"
+icon = "palette"
+tags = ["tema", "qt", "gtk", "kde"]
+description = "Liga/desliga o tema do Noctalia nos apps Qt, KDE e GTK pelo Control Center."
+
+[[shortcut]]
+id = "shortcut"
+entry = "shortcut.luau"

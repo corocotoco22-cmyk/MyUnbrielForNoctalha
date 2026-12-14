@@ -1,0 +1,38 @@
+# Regras de janela
+# Ref: https://docs.noctalia.dev/umbriel/window-rules/
+
+# Blur em todas as janelas (usa o [appearance.blur] acima)
+[[window_rule]]
+blur = true
+
+# Janela de configurações do Noctalia: flutuante e com tamanho previsível
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1020, height = 900 }
+
+# Seletor de compartilhamento de tela do Umbriel
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+# Cheatsheet de atalhos do Umbriel
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielShortcuts$"
+default_floating = true
+default_floating_size_px = { width = 940, height = 640 }
+
+# Picture-in-Picture grudado no canto inferior direito
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_maximize = false
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+# Toasts de notificação do Noctalia não roubam foco
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true

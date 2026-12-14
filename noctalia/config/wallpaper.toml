@@ -1,0 +1,15 @@
+# Papel de parede
+# Ref: https://docs.noctalia.dev/noctalia/desktop/wallpaper/
+
+[wallpaper]
+enabled = true
+fill_mode = "crop"
+# XDG_PICTURES_DIR desta máquina
+directory = "~/Imagens"
+transition = [
+  "wipe",
+]
+
+[wallpaper.default]
+# Wallpaper do pacote cachyos-wallpapers (atenção ao espaço no nome)
+path = "/usr/share/wallpapers/cachyos-wallpapers/Cachy depths 5K.png"

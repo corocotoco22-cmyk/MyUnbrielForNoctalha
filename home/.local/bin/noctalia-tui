@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Lançador da Noctalia TUI.
+#
+# Usa o python-textual do sistema quando disponível; caso contrário cria um
+# venv em ~/.local/share/noctalia-tui/venv e instala o textual nele.
+# Defina NOCTALIA_TUI_NO_INSTALL=1 para nunca instalar nada automaticamente.
+
+set -euo pipefail
+
+HERE="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
+VENV="$DATA_HOME/noctalia-tui/venv"
+
+export PYTHONPATH="$HERE${PYTHONPATH:+:$PYTHONPATH}"
+
+if python3 -c "import textual" >/dev/null 2>&1; then
+    exec python3 -m noctalia_tui "$@"
+fi
+
+if [[ "${NOCTALIA_TUI_NO_INSTALL:-0}" == "1" ]]; then
+    echo "python-textual não encontrado." >&2
+    echo "Instale com: sudo pacman -S python-textual" >&2
+    echo "ou remova NOCTALIA_TUI_NO_INSTALL para criar um venv automaticamente." >&2
+    exit 1
+fi
+
+if [[ ! -x "$VENV/bin/python" ]]; then
+    echo "Criando venv em $VENV (só na primeira vez)…" >&2
+    python3 -m venv "$VENV"
+fi
+
+if ! "$VENV/bin/python" -c "import textual" >/dev/null 2>&1; then
+    echo "Instalando textual no venv…" >&2
+    "$VENV/bin/python" -m pip install --quiet --upgrade pip
+    "$VENV/bin/python" -m pip install --quiet textual
+fi
+
+exec "$VENV/bin/python" -m noctalia_tui "$@"

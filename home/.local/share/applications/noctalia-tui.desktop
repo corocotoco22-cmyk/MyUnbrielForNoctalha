@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Noctalia TUI
+Comment=Configurar Noctalia e Umbriel no terminal
+Exec=konsole -e /home/ian/.local/bin/noctalia-tui
+Terminal=false
+Icon=utilities-terminal
+Categories=Settings;System;
+Keywords=noctalia;umbriel;tema;barra;config;

@@ -1,0 +1,127 @@
+# Atalhos do Umbriel
+# Ref: https://docs.noctalia.dev/umbriel/keybinds/
+# Ações: https://docs.noctalia.dev/umbriel/actions/
+#
+# Defina esta tabela = define o conjunto ativo. Tudo que deve existir está aqui.
+# Atalhos vindos do KDE estão marcados com [KDE].
+
+[keybinds]
+
+# ---------------------------------------------------------------- aplicativos
+# [KDE] Meta+Enter / terminal padrão
+"Mod+Return"     = { action = "spawn konsole", repeat = false }
+# [KDE] Meta sozinho abre o launcher (igual ao Plasma)
+"Mod"            = "spawn noctalia msg panel-toggle launcher"
+# [KDE] Meta+E abre o gerenciador de arquivos
+"Mod+E"          = { action = "spawn dolphin", repeat = false }
+# [KDE] Meta+V histórico da área de transferência
+"Mod+V"          = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+"Mod+S"          = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
+"Mod+Comma"      = { action = "spawn noctalia msg settings-toggle", repeat = false }
+
+# ------------------------------------------------------------------- janelas
+"Mod+Q"          = { action = "window-close", repeat = false }
+"Mod+Shift+M"    = { action = "window-minimize", repeat = false }
+"Mod+Shift+N"    = { action = "window-restore-minimized", repeat = false }
+"Mod+M"          = { action = "window-toggle-maximize-to-edges", repeat = false }
+"Mod+Ctrl+F"     = { action = "window-toggle-maximize", repeat = false }
+"Mod+F"          = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Alt+F"      = { action = "window-toggle-windowed-fullscreen", repeat = false }
+"Mod+P"          = { action = "window-toggle-pinned", repeat = false }
+
+# [KDE] "snap" com Meta+setas -> aqui Mod+Alt+setas (no stacking funciona igual)
+"Mod+Alt+Left"   = "window-set-region left"
+"Mod+Alt+Right"  = "window-set-region right"
+"Mod+Alt+Up"     = "window-set-region top"
+"Mod+Alt+Down"   = "window-set-region bottom"
+
+# [KDE] Alt+Tab / Alt+Shift+Tab com o switcher do Noctalia
+"Alt+Tab"        = { action = "spawn noctalia msg window-switcher hold", repeat = false }
+"Alt+Shift+Tab"  = { action = "spawn noctalia msg window-switcher hold reverse", repeat = false }
+
+# -------------------------------------------------------------- foco / mover
+"Mod+Left"       = "window-focus-left"
+"Mod+Down"       = "window-focus-down"
+"Mod+Up"         = "window-focus-up"
+"Mod+Right"      = "window-focus-right"
+"Mod+H"          = "window-focus-left"
+"Mod+J"          = "window-focus-down"
+"Mod+K"          = "window-focus-up"
+"Mod+L"          = "window-focus-right"
+"Mod+F1"         = "window-focus-next"
+
+# --------------------------------------------------------------- áreas de trab
+"Mod+1"          = "workspace-switch --index 1"
+"Mod+2"          = "workspace-switch --index 2"
+"Mod+3"          = "workspace-switch --index 3"
+"Mod+4"          = "workspace-switch --index 4"
+"Mod+5"          = "workspace-switch --index 5"
+"Mod+6"          = "workspace-switch --index 6"
+"Mod+7"          = "workspace-switch --index 7"
+"Mod+8"          = "workspace-switch --index 8"
+"Mod+9"          = "workspace-switch --index 9"
+"Mod+Shift+1"    = "window-move-to-workspace --index 1"
+"Mod+Shift+2"    = "window-move-to-workspace --index 2"
+"Mod+Shift+3"    = "window-move-to-workspace --index 3"
+"Mod+Shift+4"    = "window-move-to-workspace --index 4"
+"Mod+Shift+5"    = "window-move-to-workspace --index 5"
+"Mod+Shift+6"    = "window-move-to-workspace --index 6"
+"Mod+Shift+7"    = "window-move-to-workspace --index 7"
+"Mod+Shift+8"    = "window-move-to-workspace --index 8"
+"Mod+Shift+9"    = "window-move-to-workspace --index 9"
+
+# ------------------------------------------------------------------- sessão
+"Mod+Escape"        = { action = "session-quit", repeat = false }
+"Mod+Shift+Escape"  = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+# [KDE] Ctrl+Alt+L bloqueia a sessão (Noctalia lock screen)
+"Ctrl+Alt+L"        = { action = "spawn noctalia msg session lock", repeat = false }
+"Mod+Alt+L"         = { action = "spawn noctalia msg session lock", repeat = false }
+
+# ------------------------------------------------------------- visão geral
+"Mod+O"          = { action = "overview-toggle", repeat = false }
+"Mod+Ctrl+WheelUp"   = "zoom-in"
+"Mod+Ctrl+WheelDown" = "zoom-out"
+
+# --------------------------------------------------------- scratchpad (extra)
+"Mod+Space"         = "scratchpad-toggle"
+"Mod+Shift+Space"   = { action = "window-move-to-scratchpad", repeat = false }
+"Mod+Ctrl+Space"    = { action = "window-restore-from-scratchpad", repeat = false }
+"Mod+Tab"           = "scratchpad-focus-next"
+
+# ---------------------------------------------------------------- captura de tela
+# [KDE] Print = tela toda; Shift+Print = região; Meta+Print = janela
+# O Noctalia salva em ~/Imagens e copia para a área de transferência.
+"Print"          = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Shift+Print"    = { action = "spawn noctalia msg screenshot-region --annotate", repeat = false }
+"Mod+Print"      = { action = "spawn noctalia msg screenshot-window", repeat = false }
+
+# ------------------------------------------------------------ volume / brilho
+# Passam pelo Noctalia para mostrar o OSD e funcionam com a tela bloqueada.
+"XF86AudioRaiseVolume"  = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume"  = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute"         = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute"      = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay"         = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext"         = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev"         = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86MonBrightnessUp"   = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+# ------------------------------------------------------- alternar para tiling
+# Dá uma chance de experimentar o modo "scrolling" sem editar arquivo:
+# Mod+Alt+Space alterna stacking <-> scrolling.
+"Mod+Alt+Space"  = { action = "workspace-set-layout toggle stacking scrolling", repeat = false }
+
+# ---------------------------------------------------------------------------
+# Atalhos de tiling (funcionam quando o workspace está em scrolling/dwindle/
+# master). No stacking eles não fazem nada. Descomente se for usar tiling:
+#
+# "Mod+Shift+Left"  = "column-move-left"
+# "Mod+Shift+Right" = "column-move-right"
+# "Mod+Shift+Up"    = "window-move-up"
+# "Mod+Shift+Down"  = "window-move-down"
+# "Mod+T"           = { action = "window-toggle-floating", repeat = false }
+# "Mod+R"           = "window-cycle-primary-extent"
+# "Mod+W"           = { action = "column-toggle-tabbed", repeat = false }
+# "Mod+Minus"       = "window-modify-primary-extent -0.02"
+# "Mod+Equal"       = "window-modify-primary-extent +0.02"

@@ -1,0 +1,15 @@
+# Layout das janelas
+# Ref: https://docs.noctalia.dev/umbriel/layout/
+# Ref: https://docs.noctalia.dev/umbriel/layout-stacking/
+#
+# "stacking" = janelas soltas/flutuantes, mais próximo do uso tradicional do
+# KDE. Para tiling, use "scrolling", "dwindle" ou "master" (ou Mod+Alt+Space).
+
+[layout]
+mode = "stacking"
+extent_presets = [0.333, 0.5, 0.667]
+
+[layout.stacking]
+# Arrastar para a borda/canto encaixa a janela em metade/um quarto da tela
+# (equivalente ao snap do KWin).
+drop_zones = true

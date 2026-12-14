@@ -1,0 +1,24 @@
+# Tema compartilhado com os apps + botão no Control Center (Super+S)
+#
+# O plugin "ian/shared-theme" (instalado pelo ./apply.sh em
+# ~/.local/share/noctalia/plugins/shared-theme) adiciona o botão
+# "Tema nos apps" ao Control Center. Ele liga/desliga os templates
+# qt, kcolorscheme, gtk3 e gtk4 e roda `noctalia msg templates-apply`.
+#
+# A lista abaixo repete os atalhos padrão do preset (máximo de 6 no Control
+# Center) e troca "power_profile" pelo botão do tema compartilhado. Se você
+# editar os atalhos pela GUI, o Noctalia passa a gravar o override em
+# ~/.local/state/noctalia/settings.toml e esta lista deixa de valer.
+
+[plugins]
+enabled = ["ian/shared-theme"]
+
+[control_center]
+shortcuts = [
+  { type = "wifi" },
+  { type = "bluetooth" },
+  { type = "caffeine" },
+  { type = "nightlight" },
+  { type = "notification" },
+  { type = "ian/shared-theme:shortcut" },
+]

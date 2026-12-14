@@ -1,0 +1,23 @@
+# Básico do compositor
+# Ref: https://docs.noctalia.dev/umbriel/configuration/#general
+
+[general]
+mod_key = "Super"
+xwayland = true
+xwayland_native_resolution = true
+xwayland_xsettings = true
+nvidia_sync_workaround = false
+
+# Mostra o "cheatsheet" de atalhos no primeiro login. Depois de aprender,
+# troque para false.
+show_cheatsheet = true
+
+focus_on_activate = false
+attach_modal_dialogs = true
+honor_restored_maximize = false
+
+# Processos iniciados junto com a sessão.
+# - noctalia: shell (barra, launcher, notificações, lock, etc.)
+# - kdeconnect-indicator: mantém o KDE Connect funcionando como no Plasma.
+#   Se não usar KDE Connect, remova ou comente a linha.
+autostart = ["noctalia", "kdeconnect-indicator"]

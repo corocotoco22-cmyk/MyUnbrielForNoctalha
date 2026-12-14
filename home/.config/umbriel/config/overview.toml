@@ -1,0 +1,9 @@
+# Visão geral de áreas de trabalho (Mod+O)
+# Ref: https://docs.noctalia.dev/umbriel/workspaces-overview/
+
+[overview]
+zoom = 0.75
+background_blur = false
+workspace_wallpaper = true
+titles = true
+close_buttons = true

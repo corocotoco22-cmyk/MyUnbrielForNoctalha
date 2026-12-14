@@ -1,0 +1,10 @@
+# Ajustes "não essenciais"
+# Ref: https://docs.noctalia.dev/noctalia/configuration/general/
+
+[accessibility]
+# Escala da UI do shell. 1.20 é o padrão do CachyOS; se achar grande no
+# 1080p, reduza para 1.10 ou 1.00 em Settings -> Accessibility.
+ui_scale = 1.20
+
+[system.monitor]
+gpu_poll_seconds = 2

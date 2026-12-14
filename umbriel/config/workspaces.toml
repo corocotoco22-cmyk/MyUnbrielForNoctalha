@@ -1,0 +1,8 @@
+# Áreas de trabalho
+# Ref: https://docs.noctalia.dev/umbriel/workspaces/
+#
+# O Umbriel cria áreas de trabalho dinamicamente (como o KDE com "desktops
+# dinâmicos"); Mod+1..9 troca, Mod+Shift+1..9 move a janela.
+
+[workspaces]
+back_and_forth = true

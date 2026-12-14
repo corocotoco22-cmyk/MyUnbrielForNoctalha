@@ -1,0 +1,32 @@
+# Umbriel — configuração principal
+#
+# Base: cachyos-umbriel-settings (CachyOS), adaptada para esta máquina.
+# Docs: https://docs.noctalia.dev/umbriel/
+#
+# Valide com: umbriel config validate
+# Recarregue com: umbriel msg config-reload
+
+[include]
+files = [
+  "config/general.toml",
+  "config/inputs.toml",
+  "config/appearance.toml",
+  "config/animations.toml",
+  "config/keybinds.toml",
+  "config/layout.toml",
+  "config/workspaces.toml",
+  "config/overview.toml",
+  "config/window-rules.toml",
+  "config/layer-rules.toml",
+]
+
+# Includes opcionais: o Noctalia grava aqui o tema gerado (noctalia.toml)
+# quando aplica o template "umbriel". Deixe a lista vazia; o app a preenche.
+[include.optional]
+files = []
+
+# Canto superior esquerdo abre a visão geral (como o hot corner do Plasma)
+[hot_corners.top_left]
+enabled = true
+delay_ms = 500
+action = "overview-open"

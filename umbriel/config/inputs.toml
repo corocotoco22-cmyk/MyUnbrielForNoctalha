@@ -1,0 +1,32 @@
+# libinput: teclado, touchpad, mouse e foco
+# Ref: https://docs.noctalia.dev/umbriel/input/
+#
+# Valores migrados do KDE:
+# - layout "br" / modelo pc105 (localectl)
+# - touchpad com NaturalScroll=true
+
+[input]
+middle_click_paste = false
+client_window_drag = false
+
+[input.keyboard]
+layout = "br"
+model = "pc105"
+repeat_rate = 25
+repeat_delay = 600
+numlock_toggle = true
+
+[input.touchpad]
+tap = true
+natural_scroll = true
+
+[input.mouse]
+natural_scroll = false
+sensitivity = 0.0
+
+# Diferente do preset do CachyOS (que usa foco seguindo o mouse), aqui fica
+# como no Plasma: foco só no clique. Para experimentar foco seguindo o mouse,
+# use follows_mouse = "sloppy" e hover_raises = true.
+[input.focus]
+follows_mouse = "off"
+hover_raises = false

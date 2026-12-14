@@ -1,0 +1,34 @@
+# Aparência do compositor
+# Ref: https://docs.noctalia.dev/umbriel/appearance/
+# Ref: https://docs.noctalia.dev/umbriel/title-bars/
+#
+# Como o layout escolhido é "stacking" (janelas soltas, como no KDE), a barra
+# de título do Umbriel fica ligada: dá para mover/fechar/minimizar com o mouse
+# sem precisar de modificador.
+
+[appearance]
+prefer_no_csd = true
+border_width = 2
+corner_radius = 10
+drag_opacity = 0.75
+opaque_fullscreen = false
+
+[appearance.title_bar]
+mode = "on"
+height = 30
+font = "sans 10"
+title_align = "left"
+button_position = "right"
+buttons = ["minimize", "maximize", "close"]
+
+# Blur (mesmos valores recomendados pelo Noctalia para Umbriel).
+# Em Intel integrada, se ficar pesado, reduza passes para 1 ou desligue.
+[appearance.blur]
+enabled = true
+optimized = true
+passes = 2
+radius = 3
+noise = 0.02
+brightness = 0.9
+contrast = 0.9
+saturation = 1.1

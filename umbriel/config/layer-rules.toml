@@ -1,0 +1,14 @@
+# Regras de layer (superfícies do Noctalia: barra, painéis, dock, OSD)
+# Ref: https://docs.noctalia.dev/umbriel/layer-rules/
+
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+blur = true
+blur_ignore_alpha = 0.4
+blur_popups = true
+
+# Painéis/dock/OSD ficam sobre janelas: use o caminho de blur normal para
+# borrar o conteúdo vivo atrás deles (a barra usa o blur do wallpaper).
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_optimized = false

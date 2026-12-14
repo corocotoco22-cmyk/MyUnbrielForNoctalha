@@ -1,0 +1,63 @@
+# Comportamento do shell
+# Ref: https://docs.noctalia.dev/noctalia/configuration/shell/
+
+[shell]
+# Lança apps como serviços systemd do usuário (a sessão do Umbriel já é
+# gerenciada pelo systemd).
+launch_apps_as_systemd_services = true
+# O Noctalia faz o papel de agente polkit (não precisa do polkit-kde-agent).
+polkit_agent = true
+settings_show_advanced = true
+
+[shell.greeter_sync]
+auto_sync = false
+
+[shell.panel]
+open_near_click_control_center = true
+session_placement = "floating"
+session_position = "center"
+
+# Capturas de tela: salva em ~/Imagens e copia para o clipboard.
+# O preset do CachyOS canalizava para o "swash"; aqui usamos o fluxo nativo do
+# Noctalia. A annotação é ligada no atalho Shift+Print.
+[shell.screenshot]
+save_to_file = true
+copy_to_clipboard = true
+annotate = false
+pipe_to_command = false
+pipe_command = ""
+
+[[shell.session.actions]]
+action = "lock"
+countdown_seconds = 0.0
+enabled = true
+shortcut = "1"
+variant = "default"
+
+[[shell.session.actions]]
+action = "logout"
+countdown_seconds = 0.0
+enabled = true
+shortcut = "2"
+variant = "default"
+
+[[shell.session.actions]]
+action = "lock_and_suspend"
+countdown_seconds = 3.0
+enabled = true
+shortcut = "3"
+variant = "default"
+
+[[shell.session.actions]]
+action = "reboot"
+countdown_seconds = 3.0
+enabled = true
+shortcut = "4"
+variant = "default"
+
+[[shell.session.actions]]
+action = "shutdown"
+countdown_seconds = 3.0
+enabled = true
+shortcut = "5"
+variant = "destructive"

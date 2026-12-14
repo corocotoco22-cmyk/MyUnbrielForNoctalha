@@ -1,0 +1,17 @@
+# Noctalia — configuração principal
+#
+# Base: cachyos-noctalia-settings (CachyOS), adaptada para esta máquina.
+# Docs: https://docs.noctalia.dev/noctalia/
+#
+# O que for alterado pela GUI é gravado em settings.toml (tem precedência).
+
+[include]
+files = [
+  "config/apps.toml",
+  "config/bar.toml",
+  "config/misc.toml",
+  "config/shell.toml",
+  "config/theme.toml",
+  "config/widget.toml",
+  "config/wallpaper.toml",
+]

@@ -1,0 +1,30 @@
+# Tema do shell — paleta "Apathy" do CachyOS
+# Ref: https://docs.noctalia.dev/noctalia/theme/
+# Ref: https://docs.noctalia.dev/noctalia/configuration/appearance/
+#
+# O Noctalia gera arquivos de tema a partir de templates (inclusive para o
+# Umbriel, Qt/KDE e GTK). Os templates "user/community" são baixados sob
+# demanda; por isso deixamos a lista de comunidade vazia.
+
+[theme]
+mode = "dark"
+shell_mode = "follow"
+source = "custom"
+custom_palette = "apathy"
+
+[theme.templates]
+builtin_ids = [
+  # compositor: gera ~/.config/umbriel/noctalia.toml (cores de borda/título)
+  "umbriel",
+
+  # monitor de sistema
+  "btop",
+
+  # sistema (Qt/KDE e GTK seguem o tema do Noctalia)
+  "qt",
+  "kcolorscheme",
+  "gtk3",
+  "gtk4",
+]
+
+community_ids = []
