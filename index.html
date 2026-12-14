@@ -36,12 +36,21 @@
     .field label { display:flex;justify-content:space-between;color:#bec8dc; }
     .track { height:7px;border-radius:10px;background:#293650;margin-top:12px; }
     .track i { display:block;width:42%;height:100%;border-radius:10px;background:linear-gradient(90deg,var(--cyan),var(--violet)); }
+    .install { padding:70px 0; scroll-margin-top:20px; }
+    .install-grid { display:grid;grid-template-columns:1fr 1fr;gap:16px; }
+    .install-card { border:1px solid #26324c;background:#10162a;border-radius:14px;padding:24px; }
+    .install-card h2,.install-card h3 { margin-top:0; }
+    .install-card p { color:var(--muted);line-height:1.6; }
+    pre { position:relative;overflow-x:auto;border:1px solid #263758;background:#080d19;border-radius:10px;padding:18px 16px;color:#d9efff;font-size:13px;line-height:1.65; }
+    code { font-family:"JetBrains Mono","Fira Code",monospace; }
+    .copy { float:right;border:1px solid #34415f;background:#172137;color:#dce6f8;border-radius:7px;padding:6px 9px;cursor:pointer;font-weight:700; }
+    .copy:hover { border-color:var(--cyan); }
     .features { display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:30px 0 70px; }
     .feature { border:1px solid #26324c;background:#10162a;border-radius:14px;padding:22px; }
     .feature b { display:block;margin-bottom:8px; }
     .feature p { color:var(--muted);line-height:1.5;margin:0;font-size:14px; }
     footer { border-top:1px solid #202840;color:#818aa1;text-align:center;padding:28px 0 40px;font-size:14px; }
-    @media(max-width:850px){.hero{grid-template-columns:1fr;padding:60px 0}.terminal{max-width:680px}.features{grid-template-columns:1fr}.navlinks .btn:first-child{display:none}}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;padding:60px 0}.terminal{max-width:680px}.install-grid,.features{grid-template-columns:1fr}.navlinks .btn:first-child{display:none}}
   </style>
 </head>
 <body>
@@ -60,7 +69,7 @@
         <p class="lead">Dotfiles prontos para CachyOS e Arch Linux: compositor Wayland, shell moderno, tema compartilhado e uma TUI completa.</p>
         <div class="actions">
           <a class="btn primary" href="https://github.com/corocotoco22-cmyk/MyUnbrielForNoctalha">Baixar dotfiles</a>
-          <a class="btn" href="https://github.com/corocotoco22-cmyk/MyUnbrielForNoctalha/blob/main/README.md">Instalação</a>
+          <a class="btn" href="#install">Instalação</a>
         </div>
       </section>
 
@@ -80,6 +89,28 @@
       </div>
     </main>
 
+    <section class="install" id="install">
+      <div class="install-grid">
+        <article class="install-card">
+          <h2>Instalação rápida</h2>
+          <p>Baixe o repositório completo, entre na pasta e execute o assistente com a opção que instala os pacotes também.</p>
+          <pre><button class="copy" type="button" data-copy="git clone https://github.com/corocotoco22-cmyk/MyUnbrielForNoctalha.git ~/mydotfiles&#10;cd ~/mydotfiles&#10;./assistant/install-dotfiles.sh --git https://github.com/corocotoco22-cmyk/MyUnbrielForNoctalha.git --with-packages">Copiar</button><code id="quick-install">git clone https://github.com/corocotoco22-cmyk/MyUnbrielForNoctalha.git ~/mydotfiles
+cd ~/mydotfiles
+./assistant/install-dotfiles.sh --git https://github.com/corocotoco22-cmyk/MyUnbrielForNoctalha.git --with-packages</code></pre>
+        </article>
+        <article class="install-card">
+          <h2>Configurar apenas</h2>
+          <p>Use esta opção quando Umbriel e Noctalia já estiverem instalados.</p>
+          <pre><button class="copy" type="button" data-copy="cd ~/mydotfiles&#10;./apply.sh&#10;./tui/install-tui.sh">Copiar</button><code>cd ~/mydotfiles
+./apply.sh
+./tui/install-tui.sh</code></pre>
+          <h3>Desinstalar</h3>
+          <pre><button class="copy" type="button" data-copy="cd ~/mydotfiles&#10;./uninstall.sh --help">Copiar</button><code>cd ~/mydotfiles
+./uninstall.sh --help</code></pre>
+        </article>
+      </div>
+    </section>
+
     <section class="features" id="features">
       <article class="feature"><b>Super + S</b><p>Controle rápido do tema compartilhado diretamente no Control Center.</p></article>
       <article class="feature"><b>noctalia-tui</b><p>Configure temas, barra, wallpaper e compositor pelo terminal.</p></article>
@@ -87,5 +118,19 @@
     </section>
   </div>
   <footer>Umbriel + Noctalia · CachyOS · Arch Linux</footer>
+  <script>
+    document.querySelectorAll('.copy').forEach((button) => {
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(button.dataset.copy.replaceAll('&#10;', '\n'));
+          const original = button.textContent;
+          button.textContent = 'Copiado';
+          setTimeout(() => { button.textContent = original; }, 1400);
+        } catch (_) {
+          button.textContent = 'Erro';
+        }
+      });
+    });
+  </script>
 </body>
 </html>
