@@ -36,6 +36,33 @@
     .field label { display:flex;justify-content:space-between;color:#bec8dc; }
     .track { height:7px;border-radius:10px;background:#293650;margin-top:12px; }
     .track i { display:block;width:42%;height:100%;border-radius:10px;background:linear-gradient(90deg,var(--cyan),var(--violet)); }
+    .demo-shell { height:calc(100% - 38px); display:grid;grid-template-columns:155px 54px 1fr;overflow:hidden;background:#0d1425; }
+    .demo-settings { border-right:1px solid #263657;padding:10px 8px;background:#10182a; }
+    .demo-search { height:24px;border:1px solid #283650;border-radius:6px;color:#7d8799;font-size:9px;padding:6px;margin-bottom:8px; }
+    .demo-menu-title { color:#dfe7f5;font-size12px;font-weight800;margin:8px 4px; }
+    .demo-menu-item { color:#aeb8cc;font-size9px;padding:6px 7px;margin:1px 0;border-radius5px;white-space:nowrap; }
+    .demo-menu-item.active { background:#3a92a8;color:#07111c;font-weight800; }
+    .demo-icons { border-right:1px solid #263657;padding:28px 7px 8px;text-align:center;background:#11182a; }
+    .demo-icon { width:28px;height:28px;margin:4px auto;border-radius:6px;border:1px solid #243250;color:#98cfe2;display:flex;align-items:center;justify-content:center;font-size:11px;background:#11182a; }
+    .demo-icon.active { color:#07111c;background:#69d4ec;border-color:#69d4ec; }
+    .demo-content { min-width:0;padding:14px 18px;overflow:hidden;background:linear-gradient(135deg,#10182a,#10182a 70%,#121c31); }
+    .demo-title { display:flex;align-items:center;justify-content:space-between;font-size16px;font-weight800;margin:0 0 12px; }
+    .demo-profile { display:grid;grid-template-columns:74px 1fr;gap:10px;border:1px solid #263657;border-radius:10px;padding:12px;margin-bottom:10px;background:#11192b; }
+    .demo-avatar { width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#69d4ec,#6373aa);box-shadow:0 0 16px #69d4ec55; }
+    .demo-profile strong { display:block;font-size12px;margin-bottom5px; }
+    .demo-profile span { display:block;color:#9ca8bf;font-size8px;line-height:1.7; }
+    .demo-topcards { display:grid;grid-template-columns:1fr 1fr;gap8px;margin-bottom8px; }
+    .demo-card { height:52px;border:1px solid #263657;border-radius:10px;background:#11192b;display:flex;align-items:center;justify-content:flex-end;gap:7px;padding:8px; }
+    .demo-card i { width:34px;height:34px;border-radius:8px;background:#62d4ee;display:block; }
+    .demo-tabs { display:flex;gap:5px;margin:6px 0 10px; }
+    .demo-tab { font-size:8px;border:1px solid #263657;border-radius:6px;padding:5px 7px;color:#aeb8cb; }
+    .demo-tab.active { background:#3e91b5;color:#07111c;border-color:#3e91b5;font-weight800; }
+    .demo-section { border:1px solid #263657;border-radius10px;background:#11192b;padding10px; }
+    .demo-section h4 { margin:0 0 8px;font-size10px;color:#dce4f4; }
+    .demo-control { margin:6px 0;color:#aab5c8;font-size8px; }
+    .demo-control strong { display:block;color:#dfe6f3;margin-bottom3px; }
+    .demo-control small { color:#8290a7; }
+    .demo-select { height:20px;border-radius:5px;background:#1a2540;border:1px solid #293956;padding:4px 6px;margin-top:4px;color:#dfe7f6; }
     .install { padding:70px 0; scroll-margin-top:20px; }
     .install-grid { display:grid;grid-template-columns:1fr 1fr;gap:16px; }
     .install-card { border:1px solid #26324c;background:#10162a;border-radius:14px;padding:24px; }
@@ -73,17 +100,45 @@
         </div>
       </section>
 
-      <div class="terminal" role="img" aria-label="Prévia da interface Noctalia TUI">
+      <div class="terminal" role="img" aria-label="Prévia da interface de configurações do Noctalia">
         <div class="topbar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
-        <div class="termbody">
-          <aside class="sidebar">
-            <div class="sideitem active">Tema</div><div class="sideitem">Barra</div><div class="sideitem">Wallpaper</div><div class="sideitem">Umbriel</div><div class="sideitem">Sistema</div>
+        <div class="demo-shell">
+          <aside class="demo-settings">
+            <div class="demo-search">Buscar configurações...</div>
+            <div class="demo-menu-title">Configurações</div>
+            <div class="demo-menu-item active">Aparência</div>
+            <div class="demo-menu-item">Papel de Parede</div>
+            <div class="demo-menu-item">Modelos</div>
+            <div class="demo-menu-item">Área de Trabalho</div>
+            <div class="demo-menu-item">Tela de Bloqueio</div>
+            <div class="demo-menu-item">Dock</div>
+            <div class="demo-menu-item">Painéis</div>
+            <div class="demo-menu-item">Launcher</div>
+            <div class="demo-menu-item">Central de Controle</div>
+            <div class="demo-menu-item">Notificações</div>
           </aside>
-          <section class="screen">
-            <h3>Tema &amp; aparência</h3>
-            <div class="field"><label><span>Modo do tema</span><span>Escuro</span></label><div class="track"><i></i></div></div>
-            <div class="field"><label><span>Paleta</span><span>Apathy</span></label></div>
-            <div class="field"><label><span>Tema compartilhado</span><span>● ligado</span></label></div>
+          <aside class="demo-icons">
+            <div class="demo-icon active">⌂</div>
+            <div class="demo-icon">◉</div>
+            <div class="demo-icon">))</div>
+            <div class="demo-icon">▰</div>
+            <div class="demo-icon">≋</div>
+            <div class="demo-icon">◈</div>
+          </aside>
+          <section class="demo-content">
+            <div class="demo-title"><span>Início</span><span style="color:#99a5ba">⚙ &nbsp; ⏻ &nbsp; ×</span></div>
+            <div class="demo-profile">
+              <div class="demo-avatar"></div>
+              <div><strong>Ian Almeida de Freitas</strong><span>ian@cachyos-do-ian</span><span>Tempo Ativo · 6 horas</span><span>Noctalia v5.8.0 · Umbriel 1.1.0</span></div>
+            </div>
+            <div class="demo-topcards"><div class="demo-card"><i></i></div><div class="demo-card"><i></i></div></div>
+            <div class="demo-tabs"><span class="demo-tab active">Tema</span><span class="demo-tab">Interface</span><span class="demo-tab">Acessibilidade</span></div>
+            <div class="demo-section">
+              <h4>Tema</h4>
+              <div class="demo-control"><strong>Modo do Tema</strong><small>Escolha o modo escuro, claro ou automático</small></div>
+              <div class="demo-control"><strong>Paleta Integrada</strong><div class="demo-select">Nord &nbsp;&nbsp;&nbsp; Sobrescrito &nbsp; Redefinir</div></div>
+              <div class="demo-control"><strong>Sincronizar Esquema de Cores de App</strong><small>Aplica o tema compartilhado aos apps</small></div>
+            </div>
           </section>
         </div>
       </div>
