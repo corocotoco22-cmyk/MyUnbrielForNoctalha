@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>MyUnbrielForNoctalha</title>
+  <meta name="description" content="Dotfiles Umbriel + Noctalia para CachyOS e Arch Linux.">
+  <style>
+    :root { --bg:#090d18; --panel:#11182b; --cyan:#60d7ff; --violet:#8d7cff; --text:#f4f7ff; --muted:#aab3c9; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--text); background:radial-gradient(circle at 75% 10%,#17294d 0,transparent 34%),linear-gradient(145deg,var(--bg),#11172a); }
+    .shell { width:min(1180px,calc(100% - 40px)); margin:auto; }
+    nav { height:76px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { font-weight:800; letter-spacing:-.02em; }
+    .brand span { color:var(--cyan); }
+    .navlinks { display:flex; gap:10px; }
+    .btn { border:1px solid #2d3857; background:#151d33; color:white; border-radius:10px; padding:11px 16px; text-decoration:none; font-weight:700; }
+    .btn.primary { border:0; background:linear-gradient(135deg,var(--cyan),var(--violet)); color:#08101e; }
+    .hero { min-height:620px; display:grid; grid-template-columns:.85fr 1.15fr; align-items:center; gap:48px; }
+    h1 { font-size:clamp(48px,7vw,82px); line-height:.93; margin:0 0 24px; letter-spacing:-.055em; }
+    h1 span { background:linear-gradient(90deg,var(--cyan),#aa91ff); background-clip:text; -webkit-text-fill-color:transparent; }
+    .lead { color:var(--muted); font-size:18px; line-height:1.7; max-width:560px; }
+    .actions { display:flex; gap:12px; margin-top:28px; flex-wrap:wrap; }
+    .terminal { aspect-ratio:16/10; border:1px solid #34415f; border-radius:16px; overflow:hidden; background:#08112a; box-shadow:0 28px 80px #02040c99,0 0 0 7px #ffffff08; }
+    .topbar { height:38px; background:#202943; display:flex; align-items:center; padding:0 12px; }
+    .dot { width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px; }
+    .red{background:#ff6a7a}.yellow{background:#ffd166}.green{background:#67e0a3}
+    .termbody { height:calc(100% - 38px); display:grid; grid-template-columns:154px 1fr; color:#dbe7ff; font:14px monospace; }
+    .sidebar { border-right:1px solid #263657; padding:18px 10px; background:#10182a; }
+    .sideitem { padding:8px 10px;border-radius:7px;margin-bottom:3px; }
+    .sideitem.active { background:#263a6c;color:#87dcff; }
+    .screen { padding:24px; }
+    .screen h3 { margin:0 0 20px;color:#79dbff; }
+    .field { background:#111a2d;border:1px solid #263758;border-radius:10px;padding:14px;margin-bottom:10px; }
+    .field label { display:flex;justify-content:space-between;color:#bec8dc; }
+    .track { height:7px;border-radius:10px;background:#293650;margin-top:12px; }
+    .track i { display:block;width:42%;height:100%;border-radius:10px;background:linear-gradient(90deg,var(--cyan),var(--violet)); }
+    .features { display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:30px 0 70px; }
+    .feature { border:1px solid #26324c;background:#10162a;border-radius:14px;padding:22px; }
+    .feature b { display:block;margin-bottom:8px; }
+    .feature p { color:var(--muted);line-height:1.5;margin:0;font-size:14px; }
+    footer { border-top:1px solid #202840;color:#818aa1;text-align:center;padding:28px 0 40px;font-size:14px; }
+    @media(max-width:850px){.hero{grid-template-columns:1fr;padding:60px 0}.terminal{max-width:680px}.features{grid-template-columns:1fr}.navlinks .btn:first-child{display:none}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <nav>
+      <div class="brand">MyUnbriel<span>ForNoctalha</span></div>
+      <div class="navlinks">
+        <a class="btn" href="#features">Recursos</a>
+        <a class="btn primary" href="https://github.com/corocotoco22-cmyk/MyUnbrielForNoctalha">Ver no GitHub</a>
+      </div>
+    </nav>
+
+    <main class="hero">
+      <section>
+        <h1>Umbriel <span>+ Noctalia</span></h1>
+        <p class="lead">Dotfiles prontos para CachyOS e Arch Linux: compositor Wayland, shell moderno, tema compartilhado e uma TUI completa.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/corocotoco22-cmyk/MyUnbrielForNoctalha">Baixar dotfiles</a>
+          <a class="btn" href="https://github.com/corocotoco22-cmyk/MyUnbrielForNoctalha/blob/main/README.md">Instalação</a>
+        </div>
+      </section>
+
+      <div class="terminal" role="img" aria-label="Prévia da interface Noctalia TUI">
+        <div class="topbar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+        <div class="termbody">
+          <aside class="sidebar">
+            <div class="sideitem active">Tema</div><div class="sideitem">Barra</div><div class="sideitem">Wallpaper</div><div class="sideitem">Umbriel</div><div class="sideitem">Sistema</div>
+          </aside>
+          <section class="screen">
+            <h3>Tema &amp; aparência</h3>
+            <div class="field"><label><span>Modo do tema</span><span>Escuro</span></label><div class="track"><i></i></div></div>
+            <div class="field"><label><span>Paleta</span><span>Apathy</span></label></div>
+            <div class="field"><label><span>Tema compartilhado</span><span>● ligado</span></label></div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <section class="features" id="features">
+      <article class="feature"><b>Super + S</b><p>Controle rápido do tema compartilhado diretamente no Control Center.</p></article>
+      <article class="feature"><b>noctalia-tui</b><p>Configure temas, barra, wallpaper e compositor pelo terminal.</p></article>
+      <article class="feature"><b>Instalação limpa</b><p>Aplicação dos dotfiles e desinstalação segura com backup opcional.</p></article>
+    </section>
+  </div>
+  <footer>Umbriel + Noctalia · CachyOS · Arch Linux</footer>
+</body>
+</html>
